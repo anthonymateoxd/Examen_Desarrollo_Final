@@ -1,0 +1,46 @@
+﻿@model IEnumerable<CrudAlumnos.Models.Alumno>
+
+@{
+    ViewData["Title"] = "Lista de Alumnos";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="m-0">Alumnos</h2>
+    <a asp-action="Create" class="btn btn-dark">+ Agregar Alumno</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle shadow-sm" style="border-radius: 10px; overflow: hidden;">
+        <thead class="table-light">
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.Nombre)</th>
+                <th>@Html.DisplayNameFor(model => model.Carrera)</th>
+                <th>@Html.DisplayNameFor(model => model.Edad)</th>
+                <th class="text-center" style="width: 180px;">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Nombre</td>
+                    <td>@item.Carrera</td>
+                    <td>@item.Edad</td>
+                    <td class="text-center">
+                        <div class="btn-group" role="group">
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">
+                                Detalles
+                            </a>
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">
+                                Editar
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">
+                                Eliminar
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,41 @@
+﻿@model CrudAlumnos.Models.Alumno
+
+@{
+    ViewData["Title"] = "Eliminar Alumno";
+}
+
+<div class="d-flex justify-content-center align-items-center" style="min-height:70vh;">
+    <div class="card shadow-sm" style="width: 450px; border-radius: 12px;">
+        <div class="card-body">
+
+            <h3 class="text-center text-danger mb-3">¿Eliminar Alumno?</h3>
+            <p class="text-center text-muted">Esta acción no se puede deshacer.</p>
+
+            <div class="mb-4">
+                <div class="mb-2">
+                    <strong>Nombre:</strong> @Model.Nombre
+                </div>
+                <div class="mb-2">
+                    <strong>Carrera:</strong> @Model.Carrera
+                </div>
+                <div class="mb-2">
+                    <strong>Edad:</strong> @Model.Edad
+                </div>
+            </div>
+
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="Id" />
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-danger w-50">
+                        Eliminar
+                    </button>
+
+                    <a asp-action="Index" class="btn btn-outline-secondary w-50">
+                        Cancelar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
